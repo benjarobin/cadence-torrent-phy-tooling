@@ -105,7 +105,7 @@ cases and validate that the computed register values match the values generated
 by the Excel file. They run in userspace (no kernel or PHY hardware needed) and
 print the same `cdns-torrent-phy: write: ...` lines that the driver logs.
 
-They drive two areas of the driver:
+They drive several areas of the driver:
 
 - `tp-test-pll.c` — the `tp_write_pll_regs()` PLL programming path. Only
   `PLL0_MODE0` is invoked by default; edit the `pll0` struct to test a
@@ -113,26 +113,44 @@ They drive two areas of the driver:
   in the source comments.
 - `tp-test-refclk.c` — the `tp_write_refclk_regs()` reference-clock and
   calibration-timer path.
+- `tp-full-old.c` — the whole `cdns_torrent_phy_init()` or
+  `cdns_torrent_phy_configure_multilink` path. This application mirror the
+   "old" kernel driver code behavior.
+- `tp-full-new.c` — the whole `tp_configure_links()` path. This application
+  mirror the "new" kernel driver code behavior. It runs the same test cases
+  (single standards, standard couples, PCIe-Multilink, internal-SSC variants)
+  as `tp-full-old.c`.
+
+Because `tp-full-old.c` and `tp-full-new.c` run the same test cases, the
+repository also provides tooling to compare their output against each other:
+`compare_tp_full.py` — runs `tp-full-old` and `tp-full-new` for the same
+test-case id(s) and compares their register writes by address. (see
+[`compare_tp_full.py`](#compare_tp_fullpy)).
 
 ### `Makefile`
 
-A `Makefile` wraps the most common build and regeneration steps. The
-`KERNEL_DIR` variable must point to the root of a kernel git repository (the
-Makefile reads the driver source through it):
+A `Makefile` wraps the most common build, regeneration and comparison steps.
 
-```
-make -C test-harness tp-test-pll            # build tp-test-pll
-make -C test-harness tp-test-refclk         # build tp-test-refclk
-```
+The `PHY_CADENCE_TORRENT_SRC` variable must point to the path of the
+`phy-cadence-torrent.c` driver source file.
+If `PHY_CADENCE_TORRENT_SRC` is not set, `KERNEL_DIR` must point to the root of
+a kernel git repository, from which the Makefile derives the driver path
+`$(KERNEL_DIR)/drivers/phy/cadence/phy-cadence-torrent.c`.
 
-Targets:
+Targets (run with `PHY_CADENCE_TORRENT_SRC` set, e.g. from the
+`test-harness/` directory):
 
-- `tp-test-pll`, `tp-test-refclk`: compile the harnesses.
-- `gen-all`: regenerate the test harnesses, from the driver at
-  `$(KERNEL_DIR)/drivers/phy/cadence/phy-cadence-torrent.c`, e.g.:
-  ```
-  make -C test-harness gen-all KERNEL_DIR=/path/to/linux`.
-  ```
+- `tp-test-pll`, `tp-test-refclk`, `tp-full-old`, `tp-full-new`: compile the
+  harnesses.
+- `all`: regenerate the test harnesses, then build the four applications
+  (default goal).
+- `gen-all`: force-regenerate the generated harnesses
+  (`tp-test-pll.c`, `tp-test-refclk.c`, `tp-full-new.c`) from the driver at
+  `$(PHY_CADENCE_TORRENT_SRC)`.
+- `strip-all`: remove the code between the BEGIN/END GENERATED markers.
+- `compare`: rebuild `tp-full-old` and `tp-full-new`, then compare their
+  register-write output for every test case. Pass `TESTCASE=...` to compare a
+  single id and `VERBOSE=...` to increase verbosity.
 
 ### `gen_tp_test.py`
 
@@ -147,8 +165,43 @@ Regenerate a harness after changing the driver:
 ```
 python3 gen_tp_test.py --target pll            # rewrite tp-test-pll.c
 python3 gen_tp_test.py --target refclk         # rewrite tp-test-refclk.c
+python3 gen_tp_test.py --target full           # rewrite tp-full-new.c
 python3 gen_tp_test.py --target refclk --check # exit 1 if out of date
+python3 gen_tp_test.py --strip --target refclk # strip code between markers
 ```
+
+By default the driver source is read from `phy-cadence-torrent.c` in the
+current directory; pass `--src $(PHY_CADENCE_TORRENT_SRC)` to point it at a
+specific driver file (this is what the `Makefile` does). With `--strip`, no
+driver source is needed.
+
+### `compare_tp_full.py`
+
+Compares the register-write output of the `tp-full-old` and `tp-full-new`
+applications for the same test-case id(s). It is a Python 3 script with no
+third-party dependencies:
+
+```
+./compare_tp_full.py                        # run and compare ALL test cases
+./compare_tp_full.py <test-case-id> [...]   # compare the given id(s)
+```
+
+For each address written by both applications the values must match:
+ - A value mismatch is reported as an error.
+ - Addresses written only by `old` are reported as warnings.
+ - Addresses written only by `new` are reported as debug notes, since the
+   older driver writes fewer registers.
+
+The full list of test-case ids is obtained by running either application without
+arguments. The script returns exit code `1` if any value error is found.
+
+Options:
+
+- `-v` / `-vv` — enable debug / more verbose messages.
+- `--old PATH`, `--new PATH` — paths to the two applications.
+
+A reference capture of this comparison tool's output, with explanation for
+each known difference, is stored in `compare-result.txt`.
 
 ### Run the validation applications
 
