@@ -1,0 +1,270 @@
+[single_dp_x4_100mhz_cdns] ERROR: register 0x00010394 differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_cdns] ERROR: register 0x00011394 differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_cdns] ERROR: register 0x00011B94 differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j721e] ERROR: register 0x000049CA [XCVR_DIAG_PLLDRC_CTRL(2)] differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j721e] ERROR: register 0x00004DCA [XCVR_DIAG_PLLDRC_CTRL(3)] differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j7200] ERROR: register 0x000049CA [XCVR_DIAG_PLLDRC_CTRL(2)] differs: old=0x0001 new=0x0011
+[single_dp_x4_100mhz_j7200] ERROR: register 0x00004DCA [XCVR_DIAG_PLLDRC_CTRL(3)] differs: old=0x0001 new=0x0011
+
+==> The value of XCVR_DIAG_PLLDRC_CTRL was fixed in "Torrent Programmers Guide" spreadsheet version 0.30
+
+[single_sgmii_100mhz_cdns] ERROR: register 0x00000354 differs: old=0x001E new=0x0010
+[single_sgmii_100mhz_cdns] ERROR: register 0x00000358 differs: old=0x000C new=0x0010
+[single_sgmii_100mhz_cdns] ERROR: register 0x00000710 differs: old=0x0028 new=0x0128
+[single_sgmii_100mhz_cdns] ERROR: register 0x00010394 differs: old=0x0013 new=0x0113
+[single_sgmii_100mhz_j721e] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[single_sgmii_100mhz_j721e] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[single_sgmii_100mhz_j721e] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+[single_sgmii_100mhz_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0013 new=0x0113
+[single_sgmii_100mhz_j7200] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[single_sgmii_100mhz_j7200] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[single_sgmii_100mhz_j7200] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+[single_sgmii_100mhz_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0013 new=0x0113
+
+==> PLL1 configuration changed, but unused, never selected by XCVR_DIAG_PLLDRC_CTRL = 0x0013 / 0x0113
+==> Using newly recommended value from "Torrent Programmers Guide" spreadsheet version 0.30
+
+[single_qsgmii_100mhz_cdns] ERROR: register 0x00000354 differs: old=0x001E new=0x0010
+[single_qsgmii_100mhz_cdns] ERROR: register 0x00000358 differs: old=0x000C new=0x0010
+[single_qsgmii_100mhz_cdns] ERROR: register 0x00000710 differs: old=0x0028 new=0x0128
+[single_qsgmii_100mhz_cdns] ERROR: register 0x00010394 differs: old=0x0013 new=0x0113
+[single_qsgmii_100mhz_j721e] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[single_qsgmii_100mhz_j721e] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[single_qsgmii_100mhz_j721e] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+[single_qsgmii_100mhz_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0013 new=0x0113
+[single_qsgmii_100mhz_j7200] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[single_qsgmii_100mhz_j7200] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[single_qsgmii_100mhz_j7200] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+[single_qsgmii_100mhz_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0013 new=0x0113
+
+==> PLL1 configuration changed, but unused, never selected by XCVR_DIAG_PLLDRC_CTRL = 0x0013 / 0x0113
+==> Using newly recommended value from "Torrent Programmers Guide" spreadsheet version 0.30
+
+[single_usb_100mhz_cdns] ERROR: register 0x00000354 differs: old=0x001E new=0x0010
+[single_usb_100mhz_cdns] ERROR: register 0x00000358 differs: old=0x000C new=0x0010
+[single_usb_100mhz_cdns] ERROR: register 0x00000710 differs: old=0x0028 new=0x0128
+[single_usb_100mhz_j721e] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[single_usb_100mhz_j721e] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[single_usb_100mhz_j721e] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+[single_usb_100mhz_j7200] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[single_usb_100mhz_j7200] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[single_usb_100mhz_j7200] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+
+==> PLL1 configuration changed, but unused, never selected by XCVR_DIAG_PLLDRC_CTRL = 0x0041
+==> Using newly recommended value from "Torrent Programmers Guide" spreadsheet version 0.30
+
+[single_usb_100mhz_ssc_cdns] ERROR: register 0x00000340 differs: old=0x0064 new=0x0050
+[single_usb_100mhz_ssc_cdns] ERROR: register 0x0000034C differs: old=0x0044 new=0x0036
+[single_usb_100mhz_ssc_cdns] ERROR: register 0x00000368 differs: old=0x006E new=0x0058
+[single_usb_100mhz_ssc_cdns] ERROR: register 0x0000036C differs: old=0x000E new=0x0012
+[single_usb_100mhz_ssc_j721e] ERROR: register 0x000001A0 [CMN_PLL1_INTDIV_M0] differs: old=0x0064 new=0x0050
+[single_usb_100mhz_ssc_j721e] ERROR: register 0x000001A6 [CMN_PLL1_HIGH_THR_M0] differs: old=0x0044 new=0x0036
+[single_usb_100mhz_ssc_j721e] ERROR: register 0x000001B4 [CMN_PLL1_SS_CTRL3_M0] differs: old=0x006E new=0x0058
+[single_usb_100mhz_ssc_j721e] ERROR: register 0x000001B6 [CMN_PLL1_SS_CTRL4_M0] differs: old=0x000E new=0x0012
+[single_usb_100mhz_ssc_j7200] ERROR: register 0x000001A0 [CMN_PLL1_INTDIV_M0] differs: old=0x0064 new=0x0050
+[single_usb_100mhz_ssc_j7200] ERROR: register 0x000001A6 [CMN_PLL1_HIGH_THR_M0] differs: old=0x0044 new=0x0036
+[single_usb_100mhz_ssc_j7200] ERROR: register 0x000001B4 [CMN_PLL1_SS_CTRL3_M0] differs: old=0x006E new=0x0058
+[single_usb_100mhz_ssc_j7200] ERROR: register 0x000001B6 [CMN_PLL1_SS_CTRL4_M0] differs: old=0x000E new=0x0012
+
+==> PLL1 configuration changed, but unused, never selected by XCVR_DIAG_PLLDRC_CTRL = 0x0041
+==> Using newly recommended value from "Torrent Programmers Guide" spreadsheet version 0.30
+
+[single_usxgmii_156mhz_cdns] ERROR: register 0x00000710 differs: old=0x0028 new=0x0509
+[single_usxgmii_156mhz_cdns] WARNING: tp-full-new wrote fewer registers: 0x00000354 (= 0x0014) written by old only
+[single_usxgmii_156mhz_cdns] WARNING: tp-full-new wrote fewer registers: 0x00000358 (= 0x0005) written by old only
+[single_usxgmii_156mhz_j721e] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0509
+[single_usxgmii_156mhz_j721e] WARNING: tp-full-new wrote fewer registers: 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] (= 0x0014) written by old only
+[single_usxgmii_156mhz_j721e] WARNING: tp-full-new wrote fewer registers: 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] (= 0x0005) written by old only
+[single_usxgmii_156mhz_j7200] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0509
+[single_usxgmii_156mhz_j7200] WARNING: tp-full-new wrote fewer registers: 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] (= 0x0014) written by old only
+[single_usxgmii_156mhz_j7200] WARNING: tp-full-new wrote fewer registers: 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] (= 0x0005) written by old only
+
+==> The proper value to apply for CMN_PDIAG_PLL1_CP_PADJ_M0 is 0x0509
+==> PLL1 is in fractional mode, so CMN_PLL1_DSM_FBH_OVRD_M0/CMN_PLL1_DSM_FBL_OVRD_M0 should not be written
+
+[pcie_dp_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x0009 new=0x0019
+[pcie_dp_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0009 new=0x0019
+[pcie_dp_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0009 new=0x0019
+
+==> The value of XCVR_DIAG_PLLDRC_CTRL was fixed in "Torrent Programmers Guide" spreadsheet version 0.30
+==> This case should not have worked using the old driver since DisplayPort was configured to use PLL0 instead of PLL1.
+
+[usb_dp_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x0009 new=0x0019
+[usb_dp_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0009 new=0x0019
+[usb_dp_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0009 new=0x0019
+
+==> The value of XCVR_DIAG_PLLDRC_CTRL was fixed in "Torrent Programmers Guide" spreadsheet version 0.30
+==> This case should not have worked using the old driver since DisplayPort was configured to use PLL0 instead of PLL1.
+
+[pcie_sgmii_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x009B new=0x091B
+[pcie_sgmii_100mhz_cdns] ERROR: register 0x00010B98 differs: old=0x0011 new=0x0101
+[pcie_sgmii_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_sgmii_100mhz_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+[pcie_sgmii_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_sgmii_100mhz_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+
+==> The values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were fixed in "Torrent Programmers Guide" spreadsheet version 0.30
+==> For SGMII, only mode 0  (1G: SGMII) and mode 2 (5G: QSGMII) can be selected.
+
+[pcie_qsgmii_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x009B new=0x091B
+[pcie_qsgmii_100mhz_cdns] ERROR: register 0x00010B98 differs: old=0x0011 new=0x0101
+[pcie_qsgmii_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_qsgmii_100mhz_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+[pcie_qsgmii_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_qsgmii_100mhz_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+
+==> The values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were fixed in "Torrent Programmers Guide" spreadsheet version 0.30
+==> This case should not have worked using the old driver since in QSGMII mode 2 should be used.
+==> XCVR_DIAG_PLLDRC_CTRL was configured to use PLL0 in mode 2.
+
+[sgmii_usb_100mhz_cdns] ERROR: register 0x00000684 differs: old=0x8600 new=0x0601
+[sgmii_usb_100mhz_cdns] ERROR: register 0x00000704 differs: old=0x0601 new=0x8600
+[sgmii_usb_100mhz_cdns] ERROR: register 0x00010394 differs: old=0x009B new=0x0113
+[sgmii_usb_100mhz_cdns] ERROR: register 0x00010398 differs: old=0x0011 new=0x0000
+[sgmii_usb_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x0041 new=0x00C9
+[sgmii_usb_100mhz_cdns] ERROR: register 0x00010B98 differs: old=0x0000 new=0x0011
+[sgmii_usb_100mhz_j721e] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[sgmii_usb_100mhz_j721e] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[sgmii_usb_100mhz_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[sgmii_usb_100mhz_j721e] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[sgmii_usb_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[sgmii_usb_100mhz_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+[sgmii_usb_100mhz_j7200] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[sgmii_usb_100mhz_j7200] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[sgmii_usb_100mhz_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[sgmii_usb_100mhz_j7200] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[sgmii_usb_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[sgmii_usb_100mhz_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+
+==> SGMII and USB are swapped which should be fine since using the same reference clock.
+==> New values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were provided in "Torrent Programmers Guide" spreadsheet version 0.30
+
+[usb_sgmii_100mhz_cdns] ERROR: register 0x00000684 differs: old=0x8600 new=0x0601
+[usb_sgmii_100mhz_cdns] ERROR: register 0x00000704 differs: old=0x0601 new=0x8600
+[usb_sgmii_100mhz_cdns] ERROR: register 0x00010394 differs: old=0x0041 new=0x00C9
+[usb_sgmii_100mhz_cdns] ERROR: register 0x00010398 differs: old=0x0000 new=0x0011
+[usb_sgmii_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x009B new=0x0113
+[usb_sgmii_100mhz_cdns] ERROR: register 0x00010B98 differs: old=0x0011 new=0x0000
+[usb_sgmii_100mhz_j721e] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[usb_sgmii_100mhz_j721e] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[usb_sgmii_100mhz_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0041 new=0x00C9
+[usb_sgmii_100mhz_j721e] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0000 new=0x0011
+[usb_sgmii_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x0113
+[usb_sgmii_100mhz_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0000
+[usb_sgmii_100mhz_j7200] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[usb_sgmii_100mhz_j7200] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[usb_sgmii_100mhz_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x0041 new=0x00C9
+[usb_sgmii_100mhz_j7200] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0000 new=0x0011
+[usb_sgmii_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x0113
+[usb_sgmii_100mhz_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0000
+
+==> SGMII and USB are swapped which should be fine since using the same reference clock.
+==> New values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were provided in "Torrent Programmers Guide" spreadsheet version 0.30
+
+[qsgmii_usb_100mhz_cdns] ERROR: register 0x00000684 differs: old=0x8600 new=0x0601
+[qsgmii_usb_100mhz_cdns] ERROR: register 0x00000704 differs: old=0x0601 new=0x8600
+[qsgmii_usb_100mhz_cdns] ERROR: register 0x00010394 differs: old=0x009B new=0x0113
+[qsgmii_usb_100mhz_cdns] ERROR: register 0x00010398 differs: old=0x0011 new=0x0000
+[qsgmii_usb_100mhz_cdns] ERROR: register 0x00010B94 differs: old=0x0041 new=0x00C9
+[qsgmii_usb_100mhz_cdns] ERROR: register 0x00010B98 differs: old=0x0000 new=0x0011
+[qsgmii_usb_100mhz_j721e] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[qsgmii_usb_100mhz_j721e] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[qsgmii_usb_100mhz_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[qsgmii_usb_100mhz_j721e] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[qsgmii_usb_100mhz_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[qsgmii_usb_100mhz_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+[qsgmii_usb_100mhz_j7200] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[qsgmii_usb_100mhz_j7200] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[qsgmii_usb_100mhz_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[qsgmii_usb_100mhz_j7200] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[qsgmii_usb_100mhz_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[qsgmii_usb_100mhz_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+
+==> SGMII and USB are swapped which should be fine since using the same reference clock.
+==> New values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were provided in "Torrent Programmers Guide" spreadsheet version 0.30
+
+[sgmii_qsgmii_100mhz_cdns] ERROR: register 0x00000354 differs: old=0x001E new=0x0010
+[sgmii_qsgmii_100mhz_cdns] ERROR: register 0x00000358 differs: old=0x000C new=0x0010
+[sgmii_qsgmii_100mhz_cdns] ERROR: register 0x00000710 differs: old=0x0028 new=0x0128
+[sgmii_qsgmii_100mhz_cdns] ERROR: register 0x00030038 differs: old=0x0002 new=0x0000
+[sgmii_qsgmii_100mhz_j721e] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[sgmii_qsgmii_100mhz_j721e] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[sgmii_qsgmii_100mhz_j721e] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+[sgmii_qsgmii_100mhz_j721e] ERROR: register 0x0000C01C [PHY_PLL_CFG] differs: old=0x0002 new=0x0000
+[sgmii_qsgmii_100mhz_j7200] ERROR: register 0x000001AA [CMN_PLL1_DSM_FBH_OVRD_M0] differs: old=0x001E new=0x0010
+[sgmii_qsgmii_100mhz_j7200] ERROR: register 0x000001AC [CMN_PLL1_DSM_FBL_OVRD_M0] differs: old=0x000C new=0x0010
+[sgmii_qsgmii_100mhz_j7200] ERROR: register 0x00000388 [CMN_PDIAG_PLL1_CP_PADJ_M0] differs: old=0x0028 new=0x0128
+[sgmii_qsgmii_100mhz_j7200] ERROR: register 0x0000C01C [PHY_PLL_CFG] differs: old=0x0002 new=0x0000
+
+==> PLL1 is not used, never selected by XCVR_DIAG_PLLDRC_CTRL = 0x0113
+==> Using newly recommended value from "Torrent Programmers Guide" spreadsheet version 0.30
+
+[pcie_sgmii_100mhz_ssc_cdns] ERROR: register 0x00010B94 differs: old=0x009B new=0x091B
+[pcie_sgmii_100mhz_ssc_cdns] ERROR: register 0x00010B98 differs: old=0x0011 new=0x0101
+[pcie_sgmii_100mhz_ssc_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_sgmii_100mhz_ssc_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+[pcie_sgmii_100mhz_ssc_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_sgmii_100mhz_ssc_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+
+==> The values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were fixed in "Torrent Programmers Guide" spreadsheet version 0.30
+==> For SGMII, only mode 0  (1G: SGMII) and mode 2 (5G: QSGMII) can be selected.
+
+[pcie_qsgmii_100mhz_ssc_cdns] ERROR: register 0x00010B94 differs: old=0x009B new=0x091B
+[pcie_qsgmii_100mhz_ssc_cdns] ERROR: register 0x00010B98 differs: old=0x0011 new=0x0101
+[pcie_qsgmii_100mhz_ssc_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_qsgmii_100mhz_ssc_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+[pcie_qsgmii_100mhz_ssc_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x009B new=0x091B
+[pcie_qsgmii_100mhz_ssc_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0011 new=0x0101
+
+==> The values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were fixed in "Torrent Programmers Guide" spreadsheet version 0.30
+==> This case should not have worked using the old driver since in QSGMII mode 2 should be used.
+==> XCVR_DIAG_PLLDRC_CTRL was configured to use PLL0 in mode 2.
+
+[sgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00000684 differs: old=0x8600 new=0x0601
+[sgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00000704 differs: old=0x0601 new=0x8600
+[sgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010394 differs: old=0x009B new=0x0113
+[sgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010398 differs: old=0x0011 new=0x0000
+[sgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010B94 differs: old=0x0041 new=0x00C9
+[sgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010B98 differs: old=0x0000 new=0x0011
+[sgmii_usb_100mhz_ssc_j721e] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[sgmii_usb_100mhz_ssc_j721e] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[sgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[sgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[sgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[sgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+[sgmii_usb_100mhz_ssc_j7200] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[sgmii_usb_100mhz_ssc_j7200] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[sgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[sgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[sgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[sgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+
+==> SGMII and USB are swapped which should be fine since using the same reference clock.
+==> New values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were provided in "Torrent Programmers Guide" spreadsheet version 0.30
+
+[qsgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00000684 differs: old=0x8600 new=0x0601
+[qsgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00000704 differs: old=0x0601 new=0x8600
+[qsgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010394 differs: old=0x009B new=0x0113
+[qsgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010398 differs: old=0x0011 new=0x0000
+[qsgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010B94 differs: old=0x0041 new=0x00C9
+[qsgmii_usb_100mhz_ssc_cdns] ERROR: register 0x00010B98 differs: old=0x0000 new=0x0011
+[qsgmii_usb_100mhz_ssc_j721e] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[qsgmii_usb_100mhz_ssc_j721e] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[qsgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[qsgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[qsgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[qsgmii_usb_100mhz_ssc_j721e] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+[qsgmii_usb_100mhz_ssc_j7200] ERROR: register 0x00000342 [CMN_PDIAG_PLL0_CLK_SEL_M0] differs: old=0x8600 new=0x0601
+[qsgmii_usb_100mhz_ssc_j7200] ERROR: register 0x00000382 [CMN_PDIAG_PLL1_CLK_SEL_M0] differs: old=0x0601 new=0x8600
+[qsgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000041CA [XCVR_DIAG_PLLDRC_CTRL(0)] differs: old=0x009B new=0x0113
+[qsgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000041CC [XCVR_DIAG_HSCLK_SEL(0)] differs: old=0x0011 new=0x0000
+[qsgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000045CA [XCVR_DIAG_PLLDRC_CTRL(1)] differs: old=0x0041 new=0x00C9
+[qsgmii_usb_100mhz_ssc_j7200] ERROR: register 0x000045CC [XCVR_DIAG_HSCLK_SEL(1)] differs: old=0x0000 new=0x0011
+
+==> SGMII and USB are swapped which should be fine since using the same reference clock.
+==> New values of XCVR_DIAG_PLLDRC_CTRL, XCVR_DIAG_HSCLK_SEL were provided in "Torrent Programmers Guide" spreadsheet version 0.30
