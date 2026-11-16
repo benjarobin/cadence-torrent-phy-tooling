@@ -1,3 +1,5 @@
 test-harness/tp-test-refclk
 test-harness/tp-test-pll
-
+test-harness/tp-full-old
+test-harness/tp-full-new
+__pycache__/

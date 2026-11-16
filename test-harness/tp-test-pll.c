@@ -32,9 +32,7 @@ typedef int32_t s32;
 #define DIV_ROUND_CLOSEST(n, d) (((n) + ((d) / 2)) / (d))
 #define DIV_U64_ROUND_CLOSEST(n, d) (((n) + ((d) / 2)) / (d))
 #define div_u64(n, d) ((u64)(n) / (d))
-
-/* The driver uses the kernel's type-generic abs() macro on an unsigned value. */
-#pragma GCC diagnostic ignored "-Wabsolute-value"
+#define abs(x) ({ s32 __x = (x); (__x < 0) ? -__x : __x; })
 
 /* >>> BEGIN GENERATED: definitions <<< */
 
@@ -50,9 +48,12 @@ struct tp_reg_base {
 	u8 reg_offset_shift;
 };
 
-struct tp_std_data {
-	u16 flags;
+#define MAX_NUM_STANDARDS 2
+
+struct tp_standard {
 	enum tp_std_type type : 16;
+	u8 ssc_mode;
+	u32 flags;
 };
 
 struct tp_pll_data {
@@ -64,9 +65,9 @@ struct tp_pll_data {
 };
 
 struct tp_phy {
-	u8 tech_tag;
-	enum tp_revision rev : 8;
-	struct tp_std_data *std_ptr[1];
+	u32 tech_tag;
+	enum tp_revision rev;
+	struct tp_standard standards[MAX_NUM_STANDARDS];
 	struct tp_pll_data plls[TP_NB_PLLS];
 	struct tp_reg_base reg_common_cdb;
 };
@@ -84,11 +85,6 @@ static void tp_reg_write(const struct tp_reg_base *ctx, u32 reg, u16 val)
 
 int main(int argc, char *argv[])
 {
-	static struct tp_std_data std0 = {
-		.type = STD_TYPE_PCIE,
-		.flags = 0,
-	};
-
 	/* PLL freqs:
 	 * DP: 9720000, 8640000, 10800000, 8100000
 	 * SATA: PLL_6_00_GHZ
@@ -116,7 +112,12 @@ int main(int argc, char *argv[])
 	struct tp_phy tp_phy = {
 		.tech_tag = TECH_TSMC_16,
 		.rev = REV_R130,
-		.std_ptr = { &std0 },
+		.standards = {
+			[0] = {
+				.type = STD_TYPE_PCIE,
+				.flags = 0,
+			}
+		},
 		.plls = { [PLL0_MODE0] = pll0 },
 		.reg_common_cdb = {
 			.block_off = 0,
