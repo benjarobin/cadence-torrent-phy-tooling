@@ -7,6 +7,9 @@ import re
 import sys
 from collections.abc import Callable
 
+reg_offset_shift = 0
+block_offset_shift = 0
+
 
 @dataclasses.dataclass(frozen=True)
 class Reg:
@@ -26,7 +29,9 @@ class Reg:
 
 
 # TORRENT_COMMON_CDB_OFFSET
-TORRENT_COMMON_CDB_OFFSET = 0
+def torrent_common_cdb_offset(block_offset: int) -> int:
+    return 0 << block_offset
+
 
 regs_cmn = [
     Reg("CMN_PID_TYPE", 0x0000),
@@ -101,8 +106,8 @@ regs_pll3 = [
 
 
 # TORRENT_TX_LANE_CDB_OFFSET
-def torrent_tx_lane_cdb_offset(ln: int) -> int:
-    return 0x4000 + ((ln << 9) << 1)
+def torrent_tx_lane_cdb_offset(ln: int, block_offset: int, reg_offset: int) -> int:
+    return (0x4000 << block_offset) + ((ln << 9) << reg_offset)
 
 
 regs_tx = [
@@ -129,8 +134,8 @@ regs_tx = [
 
 
 # TORRENT_RX_LANE_CDB_OFFSET
-def torrent_rx_lane_cdb_offset(ln: int) -> int:
-    return 0x8000 + ((ln << 9) << 1)
+def torrent_rx_lane_cdb_offset(ln: int, block_offset: int, reg_offset: int) -> int:
+    return (0x8000 << block_offset) + ((ln << 9) << reg_offset)
 
 
 regs_rx = [
@@ -170,8 +175,11 @@ regs_rx = [
     Reg("RX_DIAG_ACYA", 0x01FF),
 ]
 
+
 # TORRENT_PHY_PCS_COMMON_OFFSET
-TORRENT_PHY_PCS_COMMON_OFFSET = 0xC000
+def torrent_phy_pcs_common_offset(block_offset: int) -> int:
+    return 0xC000 << block_offset
+
 
 regs_pcs_cmn = [
     Reg("PHY_PIPE_CMN_CTRL1", 0x0000),
@@ -183,16 +191,19 @@ regs_pcs_cmn = [
 
 
 # TORRENT_PHY_PCS_LANE_CDB_OFFSET
-def torrent_phy_pcs_lane_cdb_offset(ln: int) -> int:
-    return 0xD000 + ((ln << 8) << 1)
+def torrent_phy_pcs_lane_cdb_offset(ln: int, block_offset: int, reg_offset: int) -> int:
+    return (0xD000 << block_offset) + ((ln << 8) << reg_offset)
 
 
 regs_pcs_lane = [
     Reg("PHY_PCS_ISO_LINK_CTRL", 0x000B),
 ]
 
+
 # TORRENT_PHY_PMA_COMMON_OFFSET
-TORRENT_PHY_PMA_COMMON_OFFSET = 0xE000
+def torrent_phy_pma_common_offset(block_offset: int) -> int:
+    return 0xE000 << block_offset
+
 
 regs_pma = [
     Reg("PHY_PMA_CMN_CTRL1", 0x0000),
@@ -213,68 +224,72 @@ regs_dptx = [
 ]
 
 
-def gen_simple_regs(base: int, regs: list[Reg]) -> list[Reg]:
-    return [Reg(r.name, base + (r.off << 1)) for r in regs]
+def gen_simple_regs(base: Callable[[int], int], regs: list[Reg]) -> list[Reg]:
+    b = base(block_offset_shift)
+    return [Reg(r.name, b + (r.off << reg_offset_shift)) for r in regs]
 
 
-def gen_lanes_regs(base: Callable[[int], int], regs: list[Reg]) -> list[Reg]:
+def gen_lanes_regs(base: Callable[[int, int, int], int], regs: list[Reg]) -> list[Reg]:
     lst_regs: list[Reg] = []
     for i in range(8):
-        b = base(i)
-        lst_regs.extend(Reg(r.name, b + (r.off << 1), i) for r in regs)
+        b = base(i, block_offset_shift, reg_offset_shift)
+        lst_regs.extend(Reg(r.name, b + (r.off << reg_offset_shift), i) for r in regs)
     return lst_regs
 
 
-def gen_pll1_regs(base: int, regs: list[Reg]) -> list[Reg]:
+def gen_pll1_regs(base: Callable[[int], int], regs: list[Reg]) -> list[Reg]:
     lst_regs: list[Reg] = []
+    b = base(block_offset_shift)
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL0_")
-        lst_regs.append(Reg(name, base + ((r.off + 32 * 0) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 32 * 0) << reg_offset_shift)))
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL1_")
-        lst_regs.append(Reg(name, base + ((r.off + 32 * 2) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 32 * 2) << reg_offset_shift)))
     return lst_regs
 
 
-def gen_pll2_regs(base: int, regs: list[Reg]) -> list[Reg]:
+def gen_pll2_regs(base: Callable[[int], int], regs: list[Reg]) -> list[Reg]:
     lst_regs: list[Reg] = []
+    b = base(block_offset_shift)
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL0_").replace("_Mx", "_M0")
-        lst_regs.append(Reg(name, base + ((r.off + 16 * 0 * 0) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 16 * 0 * 0) << reg_offset_shift)))
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL0_").replace("_Mx", "_M1")
-        lst_regs.append(Reg(name, base + ((r.off + 16 * 1 * 1) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 16 * 1 * 1) << reg_offset_shift)))
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL1_").replace("_Mx", "_M0")
-        lst_regs.append(Reg(name, base + ((r.off + 16 * 2 * 2) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 16 * 2 * 2) << reg_offset_shift)))
     return lst_regs
 
 
-def gen_pll3_regs(base: int, regs: list[Reg]) -> list[Reg]:
+def gen_pll3_regs(base: Callable[[int], int], regs: list[Reg]) -> list[Reg]:
     lst_regs: list[Reg] = []
+    b = base(block_offset_shift)
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL0_").replace("_Mx", "_M0")
-        lst_regs.append(Reg(name, base + ((r.off + 16 * 0) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 16 * 0) << reg_offset_shift)))
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL0_").replace("_Mx", "_M1")
-        lst_regs.append(Reg(name, base + ((r.off + 16 * 1) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 16 * 1) << reg_offset_shift)))
     for r in regs:
         name = r.name.replace("_PLLx_", "_PLL1_").replace("_Mx", "_M0")
-        lst_regs.append(Reg(name, base + ((r.off + 16 * 2) << 1)))
+        lst_regs.append(Reg(name, b + ((r.off + 16 * 2) << reg_offset_shift)))
     return lst_regs
 
 
 def gen_all_regs() -> list[Reg]:
     lst_regs: list[Reg] = []
-    lst_regs.extend(gen_simple_regs(TORRENT_COMMON_CDB_OFFSET, regs_cmn))
-    lst_regs.extend(gen_pll1_regs(TORRENT_COMMON_CDB_OFFSET, regs_pll1))
-    lst_regs.extend(gen_pll2_regs(TORRENT_COMMON_CDB_OFFSET, regs_pll2))
-    lst_regs.extend(gen_pll3_regs(TORRENT_COMMON_CDB_OFFSET, regs_pll3))
+    lst_regs.extend(gen_simple_regs(torrent_common_cdb_offset, regs_cmn))
+    lst_regs.extend(gen_pll1_regs(torrent_common_cdb_offset, regs_pll1))
+    lst_regs.extend(gen_pll2_regs(torrent_common_cdb_offset, regs_pll2))
+    lst_regs.extend(gen_pll3_regs(torrent_common_cdb_offset, regs_pll3))
     lst_regs.extend(gen_lanes_regs(torrent_tx_lane_cdb_offset, regs_tx))
     lst_regs.extend(gen_lanes_regs(torrent_rx_lane_cdb_offset, regs_rx))
-    lst_regs.extend(gen_simple_regs(TORRENT_PHY_PCS_COMMON_OFFSET, regs_pcs_cmn))
+    lst_regs.extend(gen_simple_regs(torrent_phy_pcs_common_offset, regs_pcs_cmn))
     lst_regs.extend(gen_lanes_regs(torrent_phy_pcs_lane_cdb_offset, regs_pcs_lane))
-    lst_regs.extend(gen_simple_regs(TORRENT_PHY_PMA_COMMON_OFFSET, regs_pma))
+    lst_regs.extend(gen_simple_regs(torrent_phy_pma_common_offset, regs_pma))
     return lst_regs
 
 
@@ -293,7 +308,7 @@ def add_names_to_file(
     map_addr_regs: dict[int, Reg] = {r.off: r for r in lst_regs}
     map_addr_dptx_regs: dict[int, Reg] = {r.off: r for r in lst_dptx_regs}
 
-    def _replace(m: re.Match) -> str:
+    def _replace(m: re.Match[str]) -> str:
         val = m.group(0)
         a = int(val, 16)
         r = map_addr_regs.get(a)
@@ -303,7 +318,7 @@ def add_names_to_file(
             return str(r)
         return f"{val} [{r!s}]"
 
-    def _replace_dptx(m: re.Match) -> str:
+    def _replace_dptx(m: re.Match[str]) -> str:
         prefix, val = m.groups()
         a = int(val, 16)
         r = map_addr_dptx_regs.get(a)
@@ -345,6 +360,8 @@ def _path_or_none(value: str) -> pathlib.Path | None:
 
 
 def main() -> None:
+    global reg_offset_shift, block_offset_shift
+
     parser = argparse.ArgumentParser()
     action_parser = parser.add_subparsers(dest="action", required=True)
     sub_print_regs = action_parser.add_parser(
@@ -370,6 +387,18 @@ def main() -> None:
         help="Replace addresses with names, instead of adding them.",
     )
     sub_add_names.add_argument(
+        "--block-offset-shift",
+        type=int,
+        help="Block offset shift.",
+        default=0,
+    )
+    sub_add_names.add_argument(
+        "--reg-offset-shift",
+        type=int,
+        help="Register offset shift.",
+        default=1,
+    )
+    sub_add_names.add_argument(
         "path",
         type=_path_or_none,
         nargs="+",
@@ -378,6 +407,8 @@ def main() -> None:
     sub_add_names.set_defaults(func=add_names_to_files)
 
     args = parser.parse_args()
+    reg_offset_shift = args.reg_offset_shift
+    block_offset_shift = args.block_offset_shift
     regs = gen_all_regs()
     args.func(args, regs)
 
