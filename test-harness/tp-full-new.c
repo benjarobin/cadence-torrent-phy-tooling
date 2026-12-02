@@ -111,7 +111,7 @@ struct tp_link {
 	u8 std_idx;
 	u8 mlane;
 	u8 num_lanes;
-	u16 max_bit_rate;
+	u16 bit_rate;
 };
 
 struct tp_standard {
@@ -128,7 +128,7 @@ struct tp_pll_data {
 	enum tp_pll_fb_div_mode fb_div_mode : 8;
 };
 
-struct tp_phy {
+struct tp_data {
 	struct device *dev;
 	const struct tp_init_data *init_data;
 	const struct tp_link_cfg *link_cfg;
@@ -229,34 +229,34 @@ static const struct tp_init_data ti_j72xx_map_torrent = {
 
 /* Mirror tp_reg_bases_init()/tp_reg_fields_init(), logging the physical
  * block offsets of the regmaps. */
-static void tp_reg_bases_init(struct tp_phy *tp_phy)
+static void tp_reg_bases_init(struct tp_data *tp_data)
 {
-	u8 bs = tp_phy->init_data->block_offset_shift;
-	u8 rs = tp_phy->init_data->reg_offset_shift;
+	u8 bs = tp_data->init_data->block_offset_shift;
+	u8 rs = tp_data->init_data->reg_offset_shift;
 
-	tp_phy->reg_common_cdb.reg_offset_shift = rs;
-	tp_phy->reg_common_cdb.block_off = 0;
+	tp_data->reg_common_cdb.reg_offset_shift = rs;
+	tp_data->reg_common_cdb.block_off = 0;
 
 	for (u32 i = 0; i < MAX_NUM_LANES; ++i) {
-		tp_phy->reg_tx_lane_cdb[i].reg_offset_shift = rs;
-		tp_phy->reg_tx_lane_cdb[i].block_off = TORRENT_TX_LANE_CDB_OFFSET(i, bs, rs);
-		tp_phy->reg_rx_lane_cdb[i].reg_offset_shift = rs;
-		tp_phy->reg_rx_lane_cdb[i].block_off = TORRENT_RX_LANE_CDB_OFFSET(i, bs, rs);
+		tp_data->reg_tx_lane_cdb[i].reg_offset_shift = rs;
+		tp_data->reg_tx_lane_cdb[i].block_off = TORRENT_TX_LANE_CDB_OFFSET(i, bs, rs);
+		tp_data->reg_rx_lane_cdb[i].reg_offset_shift = rs;
+		tp_data->reg_rx_lane_cdb[i].block_off = TORRENT_RX_LANE_CDB_OFFSET(i, bs, rs);
 	}
 
-	tp_phy->reg_phy_pcs_common_cdb.reg_offset_shift = rs;
-	tp_phy->reg_phy_pcs_common_cdb.block_off = TORRENT_PHY_PCS_COMMON_OFFSET(bs);
-	tp_phy->reg_phy_pma_common_cdb.reg_offset_shift = rs;
-	tp_phy->reg_phy_pma_common_cdb.block_off = TORRENT_PHY_PMA_COMMON_OFFSET(bs);
+	tp_data->reg_phy_pcs_common_cdb.reg_offset_shift = rs;
+	tp_data->reg_phy_pcs_common_cdb.block_off = TORRENT_PHY_PCS_COMMON_OFFSET(bs);
+	tp_data->reg_phy_pma_common_cdb.reg_offset_shift = rs;
+	tp_data->reg_phy_pma_common_cdb.block_off = TORRENT_PHY_PMA_COMMON_OFFSET(bs);
 
 	/* PHY_PLL_CFG[1:0], located in the PHY PCS common block */
-	tp_phy->phy_pll_cfg.mask = GENMASK_U16(1, 0);
-	tp_phy->phy_pll_cfg.reg_off = tp_phy->reg_phy_pcs_common_cdb.block_off +
+	tp_data->phy_pll_cfg.mask = GENMASK_U16(1, 0);
+	tp_data->phy_pll_cfg.reg_off = tp_data->reg_phy_pcs_common_cdb.block_off +
 				       (PHY_PLL_CFG << rs);
 }
 
 /* Group the links into the (max 2) standards, like tp_add_phy_from_of_subnode() */
-static void tp_add_link(struct tp_phy *tp_phy, const struct test_link *test_data)
+static void tp_add_link(struct tp_data *tp_data, const struct test_link *test_data)
 {
 	struct tp_standard *standard = NULL;
 	u8 std_idx = 0;
@@ -266,7 +266,7 @@ static void tp_add_link(struct tp_phy *tp_phy, const struct test_link *test_data
 	std_flags = test_data->std_flags & ~STD_FLAG_QSGMII;
 
 	for (u8 i = 0; i < MAX_NUM_STANDARDS; ++i) {
-		struct tp_standard *std = &tp_phy->standards[i];
+		struct tp_standard *std = &tp_data->standards[i];
 
 		if (std->type == STD_TYPE_NONE) {
 			std->type = test_data->std_type;
@@ -293,10 +293,10 @@ static void tp_add_link(struct tp_phy *tp_phy, const struct test_link *test_data
 		return;
 	}
 
-	if (tp_phy->nb_links >= MAX_NUM_LANES)
+	if (tp_data->nb_links >= MAX_NUM_LANES)
 		return;
 
-	struct tp_link *link = &tp_phy->links[tp_phy->nb_links];
+	struct tp_link *link = &tp_data->links[tp_data->nb_links];
 
 	link->type = test_data->std_type;
 	link->flags = test_data->std_flags;
@@ -305,37 +305,37 @@ static void tp_add_link(struct tp_phy *tp_phy, const struct test_link *test_data
 	link->num_lanes = test_data->num_lanes;
 
 	if (test_data->std_type == STD_TYPE_DP)
-		link->max_bit_rate = DEFAULT_MAX_BIT_RATE;
+		link->bit_rate = DEFAULT_MAX_BIT_RATE;
 
-	tp_phy->nb_links += 1;
+	tp_data->nb_links += 1;
 }
 
 static void run_config(const char *name, const char *compatible,
 		       const struct tp_init_data *init_data,
 		       const struct test_link links[MAX_NUM_LINKS])
 {
-	struct tp_phy tp_phy = {0};
+	struct tp_data tp_data = {0};
 	unsigned int i;
 	unsigned int nlinks = 0;
 
-	tp_phy.init_data = init_data;
-	tp_phy.dev = NULL;
-	tp_phy.tech_tag = TECH_TSMC_16;
-	tp_phy.rev = REV_R130;
+	tp_data.init_data = init_data;
+	tp_data.dev = NULL;
+	tp_data.tech_tag = TECH_TSMC_16;
+	tp_data.rev = REV_R130;
 
 	for (i = 0; i < MAX_NUM_LINKS; i++) {
 		if (links[i].std_type == STD_TYPE_NONE)
 			break;
 
-		tp_add_link(&tp_phy, &links[i]);
+		tp_add_link(&tp_data, &links[i]);
 		nlinks++;
 	}
 
-	tp_phy.ref_clk_khz = links[0].ref_clk;
-	tp_phy.ref_clk1_khz = links[nlinks - 1].ref_clk;
-	tp_phy.clk1 = (tp_phy.ref_clk_khz != tp_phy.ref_clk1_khz);
+	tp_data.ref_clk_khz = links[0].ref_clk;
+	tp_data.ref_clk1_khz = links[nlinks - 1].ref_clk;
+	tp_data.clk1 = (tp_data.ref_clk_khz != tp_data.ref_clk1_khz);
 
-	tp_reg_bases_init(&tp_phy);
+	tp_reg_bases_init(&tp_data);
 
 	printf("=== %s (%s) ===\n", name, compatible);
 
@@ -348,13 +348,13 @@ static void run_config(const char *name, const char *compatible,
 
 	/* Mirror the probe flow: convert PCIe-ML, find the link config, then
 	 * configure the links. */
-	tp_check_multiple_pcie_links(&tp_phy);
-	if (tp_find_link_cfg(&tp_phy) != 0) {
+	tp_check_multiple_pcie_links(&tp_data);
+	if (tp_find_link_cfg(&tp_data) != 0) {
 		fprintf(stderr, "%s: unsupported configuration\n", name);
 		printf("\n");
 		return;
 	}
-	tp_configure_links(&tp_phy);
+	tp_configure_links(&tp_data);
 
 	printf("\n");
 }

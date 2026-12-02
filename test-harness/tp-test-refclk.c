@@ -47,7 +47,7 @@ struct tp_pll_data {
 	bool fractional_mode;
 };
 
-struct tp_phy {
+struct tp_data {
 	u32 ref_clk_khz;
 	u8 tech_tag;
 	u8 nb_links;
@@ -70,7 +70,7 @@ static void tp_reg_write(const struct tp_reg_base *ctx, u32 reg, u16 val)
 
 int main(int argc, char *argv[])
 {
-	struct tp_phy tp_phy = {
+	struct tp_data tp_data = {
 		.ref_clk_khz = 100000,
 		.tech_tag = TECH_TSMC_16,
 		.nb_links = 1,
@@ -83,17 +83,17 @@ int main(int argc, char *argv[])
 	}
 
 	if (argc == 2)
-		tp_phy.ref_clk_khz = strtoul(argv[1], NULL, 0);
+		tp_data.ref_clk_khz = strtoul(argv[1], NULL, 0);
 
-	tp_phy.reg_common_cdb.reg_offset_shift = 1;
+	tp_data.reg_common_cdb.reg_offset_shift = 1;
 
 	for (u32 i = 0; i < MAX_NUM_LANES; ++i) {
-		tp_phy.reg_tx_lane_cdb[i].block_off = TORRENT_TX_LANE_CDB_OFFSET(i, 0, 1);
-		tp_phy.reg_tx_lane_cdb[i].reg_offset_shift = 1;
-		tp_phy.reg_rx_lane_cdb[i].block_off = TORRENT_RX_LANE_CDB_OFFSET(i, 0, 1);
-		tp_phy.reg_rx_lane_cdb[i].reg_offset_shift = 1;
+		tp_data.reg_tx_lane_cdb[i].block_off = TORRENT_TX_LANE_CDB_OFFSET(i, 0, 1);
+		tp_data.reg_tx_lane_cdb[i].reg_offset_shift = 1;
+		tp_data.reg_rx_lane_cdb[i].block_off = TORRENT_RX_LANE_CDB_OFFSET(i, 0, 1);
+		tp_data.reg_rx_lane_cdb[i].reg_offset_shift = 1;
 	}
 
-	tp_write_refclk_regs(&tp_phy);
+	tp_write_refclk_regs(&tp_data);
 	return EXIT_SUCCESS;
 }

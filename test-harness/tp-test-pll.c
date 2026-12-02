@@ -64,7 +64,7 @@ struct tp_pll_data {
 	enum tp_pll_fb_div_mode fb_div_mode : 8;
 };
 
-struct tp_phy {
+struct tp_data {
 	u32 tech_tag;
 	enum tp_revision rev;
 	struct tp_standard standards[MAX_NUM_STANDARDS];
@@ -94,8 +94,8 @@ int main(int argc, char *argv[])
 	 */
 
 	static struct tp_pll_data pll0 = {
-		.freq_khz = 10000000,
-		.ref_clk_khz = 100000,
+		.freq_khz = 10312500,
+		.ref_clk_khz = 20000,
 		.ssc = false,
 	};
 
@@ -109,12 +109,12 @@ int main(int argc, char *argv[])
 
 	pll0.fractional_mode = tp_is_pll_fractional_mode_required(&pll0);
 
-	struct tp_phy tp_phy = {
+	struct tp_data tp_data = {
 		.tech_tag = TECH_TSMC_16,
 		.rev = REV_R130,
 		.standards = {
 			[0] = {
-				.type = STD_TYPE_PCIE,
+				.type = STD_TYPE_USXGMII,
 				.flags = 0,
 			}
 		},
@@ -125,7 +125,7 @@ int main(int argc, char *argv[])
 		},
 	};
 
-	tp_phy.plls[PLL0_MODE0].fb_div_mode = tp_calc_pcie_pll_fb_div_mode(&tp_phy);
-	tp_write_pll_regs(&tp_phy, PLL0_MODE0);
+	tp_data.plls[PLL0_MODE0].fb_div_mode = tp_calc_pcie_pll_fb_div_mode(&tp_data);
+	tp_write_pll_regs(&tp_data, PLL0_MODE0);
 	return 0;
 }
