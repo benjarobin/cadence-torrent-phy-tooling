@@ -40,6 +40,9 @@ tp-full-new: tp-full-new.c
 all:
 	$(MAKE) FORCE_GEN=1 tp-test-pll tp-test-refclk tp-full-old tp-full-new
 
+clean:
+	rm -f tp-test-pll tp-test-refclk tp-full-old tp-full-new
+
 # Rebuild both applications, then compare their register-write output
 # for every test case.  Pass TESTCASE to compare a single id
 compare: tp-full-old tp-full-new
