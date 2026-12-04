@@ -363,6 +363,19 @@ def main() -> None:
     global reg_offset_shift, block_offset_shift
 
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--block-offset-shift",
+        type=int,
+        help="Block offset shift.",
+        default=0,
+    )
+    parser.add_argument(
+        "--reg-offset-shift",
+        type=int,
+        help="Register offset shift.",
+        default=1,
+    )
+
     action_parser = parser.add_subparsers(dest="action", required=True)
     sub_print_regs = action_parser.add_parser(
         "regs",
@@ -385,18 +398,6 @@ def main() -> None:
         "-r",
         action="store_true",
         help="Replace addresses with names, instead of adding them.",
-    )
-    sub_add_names.add_argument(
-        "--block-offset-shift",
-        type=int,
-        help="Block offset shift.",
-        default=0,
-    )
-    sub_add_names.add_argument(
-        "--reg-offset-shift",
-        type=int,
-        help="Register offset shift.",
-        default=1,
     )
     sub_add_names.add_argument(
         "path",
